@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "SecureClick Browser Protection",
+  "version": "1.0.0",
+  "description": "Auto URL scanning, real-time phishing protection, and warning notifications.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "declarativeContent",
+    "notifications",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}

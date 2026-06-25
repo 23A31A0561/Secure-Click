@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 16px;
+      background-color: #0B1220;
+      color: #F3F4F6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 12px;
+    }
+    .logo-text {
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .status-panel {
+      width: 100%;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(17, 24, 39, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-badge {
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      margin-top: 4px;
+    }
+    .safe {
+      color: #10B981;
+      background-color: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.2);
+    }
+    .suspicious {
+      color: #F59E0B;
+      background-color: rgba(245, 158, 11, 0.1);
+      border-color: rgba(245, 158, 11, 0.2);
+    }
+    .dangerous {
+      color: #EF4444;
+      background-color: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.2);
+    }
+    .url-text {
+      font-size: 11px;
+      font-family: monospace;
+      color: #9CA3AF;
+      word-break: break-all;
+      margin-top: 4px;
+    }
+    .score-circle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 4px solid #3B82F6;
+      margin: 8px 0;
+    }
+    .score-val {
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .score-lbl {
+      font-size: 8px;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      margin-top: 8px;
+    }
+    a {
+      color: #3B82F6;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div className="container">
+    <div className="header">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      </svg>
+      <span className="logo-text">SecureClick Shield</span>
+    </div>
+    
+    <div className="status-panel">
+      <div id="status-title" style="font-weight: 700; font-size: 14px;">Analyzing Page Safety...</div>
+      <div id="status-badge" className="status-badge" style="display:none;"></div>
+      
+      <div className="score-circle" id="score-circle" style="display:none;">
+        <span className="score-val" id="score-val">0</span>
+        <span className="score-lbl">Risk</span>
+      </div>
+
+      <div className="url-text" id="url-text">Loading current tab...</div>
+    </div>
+
+    <div className="footer-links">
+      <a href="http://localhost:3000" target="_blank">Open SecureClick SaaS</a>
+      <a href="http://localhost:3000/dashboard" target="_blank">My Dashboard</a>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
