@@ -23,23 +23,26 @@ The project is simplified and split into three core folders:
 
 ## How to Run the Project
 
-### 1. Setup the Backend API
-Navigate to the backend directory, install requirements, and start uvicorn:
-```bash
-cd backend
-pip install -r requirements.txt
-python main.py
-```
-*Note: The SQLite database file `secureclick.db` will be automatically created on startup.*
+### 1. Run via VS Code Tasks (Recommended)
+This project includes pre-configured VS Code tasks to start both servers concurrently:
+1. Open the project folder in VS Code.
+2. In the top menu, select **Terminal** > **Run Task...**.
+3. Choose **Start Project (Backend + Frontend)**.
+This will open two terminal windows inside VS Code and run both the FastAPI backend and Next.js frontend automatically!
 
-### 2. Setup the Next.js Frontend
-Navigate to the frontend directory, install npm packages, and run the developer server:
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+### 2. Manual Terminal Setup
+If you prefer running them manually in the terminal:
+* **Backend**:
+  ```bash
+  cd backend
+  python main.py
+  ```
+* **Frontend**:
+  ```bash
+  cd frontend
+  npm run dev
+  ```
+  Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### 3. Setup the Chrome Extension
 - Open Google Chrome and go to `chrome://extensions/`.

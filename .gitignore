@@ -59,7 +59,6 @@ frontend/build/
 frontend/.env*.local
 
 # Editor
-.vscode/
 .idea/
 *.suo
 *.ntvs*
